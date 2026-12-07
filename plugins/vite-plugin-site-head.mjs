@@ -6,14 +6,27 @@
  * Person + WebSite JSON-LD and, only if configured, Google Tag Manager / GA4.
  * Per-page tags are then layered on by react-helmet-async and the prerender step.
  */
-import site from '../site.config.js';
-import { defaultSeo } from '../src/content/seo.js';
+import staticSite from '../site.config.js';
+import { defaultSeo as staticDefaultSeo } from '../src/content/seo.js';
+import { resolvePalette, paletteCss } from '../src/lib/palettes.js';
+
+// In dev, config edits (including the ones the /setup wizard writes) should show
+// up without restarting Vite, so modules are re-read through the dev server.
+let devServer = null;
+let site = staticSite;
+let defaultSeo = staticDefaultSeo;
+
+async function refresh() {
+  if (!devServer) return;
+  site = (await devServer.ssrLoadModule('/site.config.js')).default;
+  defaultSeo = (await devServer.ssrLoadModule('/src/content/seo.js')).defaultSeo;
+}
 
 const esc = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function faviconDataUri() {
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='${site.brand.accent}'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='${site.brand.ink}' font-family='sans-serif' font-weight='900' font-size='18'>${site.initial}</text></svg>`;
+function faviconDataUri(colors) {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='${colors.coral}'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' fill='${colors.ink}' font-family='sans-serif' font-weight='900' font-size='18'>${site.initial}</text></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
@@ -69,12 +82,14 @@ function analyticsHead() {
 }
 
 function headHtml() {
-  const favicon = faviconDataUri();
+  const colors = resolvePalette(site.theme);
+  const favicon = faviconDataUri(colors);
   const ogImage = `${site.url}/og/default.png`;
   return `
     <link rel="icon" type="image/svg+xml" href="${favicon}" />
     <link rel="apple-touch-icon" href="${favicon}" />
-    <meta name="theme-color" content="${esc(site.brand.canvas)}" />
+    <meta name="theme-color" content="${esc(colors.canvas)}" />
+    <style id="palette">${paletteCss(colors)}</style>
 
     <title>${esc(defaultSeo.title)}</title>
     <meta name="description" content="${esc(defaultSeo.description)}" />
@@ -105,9 +120,13 @@ function analyticsBody() {
 export default function siteHeadPlugin() {
   return {
     name: 'site-head',
+    configureServer(server) {
+      devServer = server;
+    },
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
+      async handler(html) {
+        await refresh();
         return html.replace('<!-- site-head -->', headHtml()).replace('<!-- site-body -->', analyticsBody());
       },
     },

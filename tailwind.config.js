@@ -8,14 +8,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        canvas: '#F5F2EC',
-        ink: '#0A0A0A',
-        coral: '#E85D3A',
-        purple: '#6D28D9',
-        lemon: '#F59E0B',
-        mint: '#059669',
-        blush: '#FFF4ED',
-        sky: '#EEF2FF',
+        // Palette slots: values come from CSS variables set by the chosen palette
+        // (src/lib/palettes.js → site.config.js `theme`). <alpha-value> keeps bg-coral/20 etc. working.
+        canvas: 'rgb(var(--c-canvas) / <alpha-value>)',
+        ink: 'rgb(var(--c-ink) / <alpha-value>)',
+        coral: 'rgb(var(--c-coral) / <alpha-value>)',
+        purple: 'rgb(var(--c-purple) / <alpha-value>)',
+        lemon: 'rgb(var(--c-lemon) / <alpha-value>)',
+        mint: 'rgb(var(--c-mint) / <alpha-value>)',
+        blush: 'rgb(var(--c-blush) / <alpha-value>)',
+        sky: 'rgb(var(--c-sky) / <alpha-value>)',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

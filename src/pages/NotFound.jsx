@@ -15,7 +15,7 @@ const NotFound = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white border-2 border-black rounded-2xl p-10 md:p-14 text-center max-w-lg w-full"
-          style={{ boxShadow: '10px 10px 0px 0px #0A0A0A' }}
+          style={{ boxShadow: '10px 10px 0px 0px rgb(var(--c-ink))' }}
         >
           <div className="w-20 h-20 bg-lemon/60 rounded-2xl border-2 border-black flex items-center justify-center mx-auto mb-5 -rotate-2">
             <FileQuestion className="w-10 h-10 text-ink" />

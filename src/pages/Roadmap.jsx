@@ -33,7 +33,7 @@ function RoiCalculator() {
   const recoveredRevenue = recoveredOrders * aov;
 
   return (
-    <div className="bg-white border-2 border-black rounded-2xl p-6" style={{ boxShadow: '6px 6px 0px 0px #0A0A0A' }}>
+    <div className="bg-white border-2 border-black rounded-2xl p-6" style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-ink))' }}>
       <h2 className="font-display font-black text-ink flex items-center gap-2"><Calculator className="w-5 h-5" /> {calc.title}</h2>
       <p className="text-sm text-ink/60 font-medium">{calc.subtitle}</p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
@@ -66,7 +66,7 @@ export default function Roadmap() {
 
         <div className="grid md:grid-cols-3 gap-6">
           {roadmap.columns.map((col) => (
-            <div key={col.title} className={`${BLOCK_BG[col.tone] || BLOCK_BG.white} border-2 border-black rounded-2xl p-6`} style={{ boxShadow: '6px 6px 0px 0px #0A0A0A' }}>
+            <div key={col.title} className={`${BLOCK_BG[col.tone] || BLOCK_BG.white} border-2 border-black rounded-2xl p-6`} style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-ink))' }}>
               <h2 className="font-display font-black text-ink flex items-center gap-2"><Icon name={col.icon} className="w-5 h-5" />{col.title}</h2>
               <ul className="mt-3 space-y-2">
                 {col.items.map((it) => (
@@ -82,7 +82,7 @@ export default function Roadmap() {
         </div>
 
         {roadmap.changelog && (
-          <div className="mt-8 bg-white border-2 border-black rounded-2xl p-6 text-center" style={{ boxShadow: '6px 6px 0px 0px #0A0A0A' }}>
+          <div className="mt-8 bg-white border-2 border-black rounded-2xl p-6 text-center" style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-ink))' }}>
             <h2 className="font-display font-black text-ink">Changelog</h2>
             <p className="text-sm font-medium text-ink/60">{roadmap.changelog.text}</p>
             {roadmap.changelog.link && (

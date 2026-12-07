@@ -26,7 +26,7 @@ const Contact = () => {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           whileHover={{ y: -2, transition: { duration: 0.2 } }}
           className="bg-mint border-2 border-black rounded-2xl p-8 md:p-12 lg:p-14 text-center relative overflow-hidden"
-          style={{ boxShadow: '10px 10px 0px 0px #0A0A0A' }}
+          style={{ boxShadow: '10px 10px 0px 0px rgb(var(--c-ink))' }}
         >
           <motion.div
             className="absolute -top-3 -left-3 w-10 h-10 bg-coral rotate-12 border-2 border-black rounded-xl hidden md:block"
@@ -132,7 +132,7 @@ const Contact = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.4 }}
               className="bg-white border-2 border-black rounded-2xl overflow-hidden"
-              style={{ boxShadow: '6px 6px 0px 0px #0A0A0A' }}
+              style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-ink))' }}
             >
               <div className="p-6 pb-3">
                 <div className="flex items-center gap-3">
@@ -149,7 +149,7 @@ const Contact = () => {
                 onClick={() => { trackEvent('contact', 'map_click'); if (site.mapUrl) window.open(site.mapUrl, '_blank', 'noopener,noreferrer'); }}
                 className="relative aspect-video cursor-pointer group overflow-hidden mx-6 mb-5 rounded-xl border-2 border-black bg-gradient-to-br from-ink/5 to-ink/10"
               >
-                <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, #0A0A0A 1px, transparent 0)', backgroundSize: '20px 20px' }} />
+                <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgb(var(--c-ink)) 1px, transparent 0)', backgroundSize: '20px 20px' }} />
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
                   <MapPin className="w-10 h-10 text-coral drop-shadow-sm" strokeWidth={2.5} />
                   <span className="text-xs font-bold text-ink/60">{site.location.city}, {site.location.country}</span>
@@ -168,7 +168,7 @@ const Contact = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.1 }}
               className="bg-white border-2 border-black rounded-2xl p-6"
-              style={{ boxShadow: '6px 6px 0px 0px #0A0A0A' }}
+              style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-ink))' }}
             >
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-sky/20 rounded-xl border-2 border-black flex items-center justify-center flex-shrink-0">
@@ -213,7 +213,7 @@ const Contact = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.25 }}
               className="flex items-center gap-3 bg-white border-2 border-black rounded-2xl p-5 hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-150 group"
-              style={{ boxShadow: '6px 6px 0px 0px #0A0A0A' }}
+              style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-ink))' }}
             >
               <div className="w-10 h-10 bg-ink rounded-xl border-2 border-black flex items-center justify-center flex-shrink-0">
                 <ArrowRight className="w-5 h-5 text-white rotate-45 group-hover:rotate-90 transition-transform duration-300" />

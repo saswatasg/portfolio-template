@@ -10,6 +10,7 @@ import matter from 'gray-matter';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import site from '../site.config.js';
+import { resolvePalette } from '../src/lib/palettes.js';
 import { PILLARS as PILLAR_META, blogPage } from '../src/content/blog.js';
 
 const root = process.cwd();
@@ -17,16 +18,18 @@ const BLOG_DIR = path.join(root, 'content', 'blog');
 const OUT_DIR = path.join(root, 'dist', 'og');
 const FONT_DIR = path.join(root, 'tools', 'og', 'fonts');
 
-const INK = site.brand.ink;
-const CANVAS = site.brand.canvas;
+const COLORS = resolvePalette(site.theme);
+const INK = COLORS.ink;
+const CANVAS = COLORS.canvas;
+const ACCENT = COLORS.coral;
 const HOST = site.url.replace(/^https?:\/\//, '');
 
 // Tailwind accent class (from src/content/blog.js) -> badge colours.
 const ACCENT_HEX = {
-  'bg-lemon': ['#F59E0B', INK],
-  'bg-coral': ['#E85D3A', '#FFFFFF'],
-  'bg-purple': ['#6D28D9', '#FFFFFF'],
-  'bg-mint': ['#059669', '#FFFFFF'],
+  'bg-lemon': [COLORS.lemon, INK],
+  'bg-coral': [COLORS.coral, '#FFFFFF'],
+  'bg-purple': [COLORS.purple, '#FFFFFF'],
+  'bg-mint': [COLORS.mint, INK],
   'bg-ink': [INK, '#FFFFFF'],
 };
 const PILLARS = Object.fromEntries(
@@ -125,7 +128,7 @@ function logo() {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: site.brand.accent,
+      backgroundColor: ACCENT,
       fontFamily: 'Inter',
     },
     [text(site.initial, { display: 'flex', color: INK, fontSize: 300, fontWeight: 800 })],
@@ -175,7 +178,7 @@ await render(
 );
 
 await render(
-  { title: site.tagline || site.name, date: '', badge: { label: site.role.toUpperCase(), bg: site.brand.accent, fg: INK } },
+  { title: site.tagline || site.name, date: '', badge: { label: site.role.toUpperCase(), bg: ACCENT, fg: INK } },
   path.join(OUT_DIR, 'default.png'),
   fonts
 );

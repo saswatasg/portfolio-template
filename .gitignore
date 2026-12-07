@@ -20,3 +20,9 @@ public/llms-full.txt
 # Test artefacts
 test-results/
 playwright-report/
+
+# Setup wizard: your raw career files and local backups stay on your machine
+data-lake/*
+!data-lake/README.md
+setup/.backups/
+setup/.cache/

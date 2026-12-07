@@ -35,7 +35,7 @@ const WhatsAppModal = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             className="bg-white border-2 border-black rounded-2xl w-full max-w-[400px] overflow-hidden relative"
-            style={{ boxShadow: '10px 10px 0px 0px #0A0A0A' }}
+            style={{ boxShadow: '10px 10px 0px 0px rgb(var(--c-ink))' }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between bg-[#25D366] text-white px-5 py-3 border-b-2 border-black">

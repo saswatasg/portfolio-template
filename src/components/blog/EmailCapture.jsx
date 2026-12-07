@@ -42,7 +42,7 @@ export default function EmailCapture({ pillar = 'all', source = 'blog' }) {
 
   if (status === 'success') {
     return (
-      <div className="border-2 border-black rounded-2xl bg-mint p-6 my-8 flex items-center gap-4" style={{ boxShadow: '6px 6px 0px 0px #0A0A0A' }}>
+      <div className="border-2 border-black rounded-2xl bg-mint p-6 my-8 flex items-center gap-4" style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-ink))' }}>
         <div className="w-10 h-10 bg-white border-2 border-black rounded-xl flex items-center justify-center flex-shrink-0">
           <Check className="w-5 h-5 text-ink" />
         </div>
@@ -55,7 +55,7 @@ export default function EmailCapture({ pillar = 'all', source = 'blog' }) {
   }
 
   return (
-    <div className="border-2 border-black rounded-2xl bg-white p-6 my-8" style={{ boxShadow: '6px 6px 0px 0px #0A0A0A' }}>
+    <div className="border-2 border-black rounded-2xl bg-white p-6 my-8" style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-ink))' }}>
       <div className="flex items-start gap-3 mb-4">
         <div className="w-10 h-10 bg-lemon rounded-xl border-2 border-black flex items-center justify-center flex-shrink-0">
           <Mail className="w-5 h-5 text-ink" />
@@ -79,7 +79,7 @@ export default function EmailCapture({ pillar = 'all', source = 'blog' }) {
           type="submit"
           disabled={status === 'loading'}
           className="px-6 py-3 rounded-xl bg-ink text-white border-2 border-black font-black text-sm inline-flex items-center justify-center gap-2 hover:bg-coral hover:text-white transition-colors disabled:opacity-60 min-h-[48px]"
-          style={{ boxShadow: '4px 4px 0px 0px #0A0A0A' }}
+          style={{ boxShadow: '4px 4px 0px 0px rgb(var(--c-ink))' }}
         >
           {status === 'loading' ? 'Joining…' : 'Get it'} <ArrowRight className="w-4 h-4" />
         </button>

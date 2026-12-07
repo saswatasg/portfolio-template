@@ -8,6 +8,9 @@
  * React app (via the `@site` alias) and the Node build tools in tools/ and scripts/.
  *
  * Every value below is DEMO DATA. The person, companies and numbers are fictional.
+ *
+ * The easiest way to fill this in: run `npm run dev` and open http://localhost:3000/setup.
+ * The setup wizard writes this file for you (and keeps API keys in .env.local, never here).
  */
 
 const siteConfig = {
@@ -31,7 +34,8 @@ const siteConfig = {
   // International format without spaces, e.g. '15550100199'. Leave '' to hide WhatsApp everywhere.
   whatsapp: '15550100199',
   whatsappDisplay: '+1 555 010 0199',
-  // Google Calendar appointment schedule, Calendly or Cal.com link. Opens in a modal.
+  // Google Calendar appointment schedule (calendar.app.google/… or calendar.google.com/…),
+  // Calendly or Cal.com link. Opens in a modal.
   // Leave '' and every "Let's talk" button sends people to /contact instead.
   // Using another provider? Add its origin to `frame-src` in vercel.json.
   bookingUrl: '',
@@ -51,8 +55,10 @@ const siteConfig = {
   twitterHandle: '@your-handle', // for twitter:site meta; '' to omit
 
   // ── Contact form ────────────────────────────────────────────────────────
-  // 'formsubmit' posts to https://formsubmit.co/ajax/<email> (no backend needed).
-  // 'demo' shows a success toast without sending anything, which is useful while you set up.
+  // 'resend'     emails each message to you via Resend (api/contact.js; needs RESEND_API_KEY).
+  // 'formsubmit' posts to https://formsubmit.co/ajax/<email> (no backend or key needed).
+  // 'demo'       shows a success toast without sending anything, useful while you set up.
+  // `email` is where messages are delivered.
   contactForm: { provider: 'demo', email: 'hello@example.com' },
 
   // ── Analytics (leave blank to ship no tracking scripts) ─────────────────
@@ -72,12 +78,10 @@ const siteConfig = {
     roadmap: true,
   },
 
-  // ── Brand ───────────────────────────────────────────────────────────────
-  brand: {
-    accent: '#E85D3A', // coral: favicon background, OG accents
-    ink: '#0A0A0A',
-    canvas: '#F5F2EC',
-  },
+  // ── Colours ─────────────────────────────────────────────────────────────
+  // palette: '' (not chosen yet, shows Sunset) | 'sunset' | 'ocean' | 'forest' | 'berry' | 'citrus' | 'graphite' (see src/lib/palettes.js).
+  // accent:  optional hex (e.g. '#0EA5E9') to replace the palette's primary accent.
+  theme: { palette: '', accent: '' },
 };
 
 export default siteConfig;

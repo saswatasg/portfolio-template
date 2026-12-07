@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Header from '@/components/Header';
@@ -9,8 +9,13 @@ import { Toaster } from '@/components/ui/toaster';
 import { trackEvent } from '@/utils/analytics';
 import site from '@site';
 
+// Dev-only "setup items left" reminder; dropped from production builds.
+const SetupPill = import.meta.env.DEV ? React.lazy(() => import('@/setup/SetupPill')) : null;
+
 const Layout = ({ children }) => {
   const [popupSlug, setPopupSlug] = useState(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const location = useLocation();
   const navigate = useNavigate();
   const maxScroll = useRef(0);
@@ -72,6 +77,7 @@ const Layout = ({ children }) => {
       </AnimatePresence>
       <Footer />
       <Toaster />
+      {SetupPill && mounted && <Suspense fallback={null}><SetupPill /></Suspense>}
     </div>
   );
 };

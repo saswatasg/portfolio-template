@@ -1,11 +1,11 @@
 /* Blog prose typography — neo-brutalist, theme-aware via --ink/--canvas */
 
 :root {
-  --ink: #0a0a0a;
-  --canvas: #f5f2ec;
-  --coral: #e85d3a;
-  --purple: #6d28d9;
-  --blush: #fff4ed;
+  --ink: rgb(var(--c-ink));
+  --canvas: rgb(var(--c-canvas));
+  --coral: rgb(var(--c-coral));
+  --purple: rgb(var(--c-purple));
+  --blush: rgb(var(--c-blush));
   --font-display: 'Satoshi', sans-serif;
 }
 
@@ -113,8 +113,8 @@
 }
 
 .blog-prose pre {
-  background: #0a0a0a;
-  color: #f5f2ec;
+  background: var(--ink, #0a0a0a);
+  color: var(--canvas, #f5f2ec);
   border-radius: 14px;
   padding: 1.25em 1.5em;
   overflow-x: auto;

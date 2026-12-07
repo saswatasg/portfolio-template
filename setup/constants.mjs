@@ -1,19 +1,33 @@
-/** Provider and file-type settings shared by the setup plugin and the AI layer (no heavy imports). */
+/**
+ * Settings shared by the setup plugin and the AI layer (no heavy imports).
+ *
+ * The wizard drafts content with the AI coding CLI you already use and are signed
+ * in to: Claude Code or Codex. It never asks for an API key; whatever plan or
+ * account the CLI is logged in with is what it uses.
+ */
 
 export const PROVIDERS = {
-  anthropic: {
-    label: 'Claude (Anthropic)',
-    envKey: 'ANTHROPIC_API_KEY',
-    defaultModel: 'claude-opus-5-5',
-    models: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-fable-5-2'],
-    keyUrl: 'https://console.anthropic.com/settings/keys',
+  claude: {
+    label: 'Claude Code',
+    bin: 'claude',
+    binEnv: 'CLAUDE_BIN',
+    vendor: 'Anthropic',
+    install: 'npm install -g @anthropic-ai/claude-code',
+    signIn: 'Run `claude` once in a terminal and sign in.',
+    docs: 'https://code.claude.com/docs',
+    // Aliases Claude Code accepts with --model. '' keeps your Claude Code default.
+    models: ['', 'opus', 'sonnet', 'haiku'],
   },
-  openai: {
-    label: 'GPT (OpenAI)',
-    envKey: 'OPENAI_API_KEY',
-    defaultModel: 'gpt-5.5',
-    models: ['gpt-5.5', 'gpt-5.4', 'gpt-5.4-mini'],
-    keyUrl: 'https://platform.openai.com/api-keys',
+  codex: {
+    label: 'Codex',
+    bin: 'codex',
+    binEnv: 'CODEX_BIN',
+    vendor: 'OpenAI',
+    install: 'npm install -g @openai/codex',
+    signIn: 'Run `codex login` once in a terminal.',
+    docs: 'https://github.com/openai/codex',
+    // '' keeps your Codex default model. Type another name in the wizard if you like.
+    models: [''],
   },
 };
 

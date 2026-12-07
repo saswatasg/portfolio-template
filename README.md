@@ -1,6 +1,6 @@
 # Portfolio Template
 
-A bold, neo-brutalist portfolio site for product managers, growth people and anyone who wants to show **shipped work with the numbers**. It ships with a full set of demo content for a fictional PM, Avery Quinn. Run `npm run dev` and a **setup wizard** walks you through making it yours: upload your resume and notes and let Claude or GPT draft every page, add your contact and booking details, and pick a colour scheme.
+A bold, neo-brutalist portfolio site for product managers, growth people and anyone who wants to show **shipped work with the numbers**. It ships with a full set of demo content for a fictional PM, Avery Quinn. Run `npm run dev` and a **setup wizard** walks you through making it yours: upload your resume and notes and let Claude Code or Codex draft every page (no API key needed), add your contact and booking details, and pick a colour scheme.
 
 **Stack:** React 18 · Vite · Tailwind CSS · Framer Motion · MDX · shadcn/ui (Radix)
 
@@ -17,7 +17,7 @@ A bold, neo-brutalist portfolio site for product managers, growth people and any
   - Every route is prerendered to static HTML, with per-page meta, canonical URLs and JSON-LD (Person, WebSite, Article, Breadcrumb, FAQ, SoftwareApplication).
   - Generated automatically: sitemap, RSS feed, `robots.txt`, `llms.txt` and 1200×630 OG images.
   - Analytics scripts are only included if you set an ID.
-- **Setup wizard** (`/setup`, dev only): a first-run checklist, AI drafting from your own files, API keys kept in `.env.local`, and six colour palettes.
+- **Setup wizard** (`/setup`, dev only): a first-run checklist, AI drafting from your own files through Claude Code or Codex, secrets kept in `.env.local`, and six colour palettes.
 - **Guard rails:**
   - A post validator checks frontmatter, title and description lengths, internal links, FAQ shape and brand casing.
   - A prerender verifier checks there is one H1 per page plus a canonical URL, title, description and OG tags.
@@ -49,7 +49,7 @@ npm run build && npm run preview
 
 | Step | What it asks for | Where it is saved |
 | --- | --- | --- |
-| **Your data + AI** | Your resume, LinkedIn PDF, reviews, project notes, recommendations (PDF, Markdown, text, CSV, JSON, HTML or images). Then Claude or GPT drafts every page from them | Files: `data-lake/` · Draft: `src/content/*.js` and `site.config.js` after you apply it |
+| **Your data + AI** | Your resume, LinkedIn PDF, reviews, project notes, recommendations (PDF, Markdown, text, CSV, JSON, HTML or images). Then Claude Code or Codex drafts every page from them | Files: `data-lake/` · Draft: `src/content/*.js` and `site.config.js` after you apply it |
 | **Identity** | Name, role, tagline, description, location, domain, social links | `site.config.js` |
 | **Contact & booking** | Email, WhatsApp, how the contact form delivers (Resend, FormSubmit or demo), your Google Calendar booking link, photo and resume PDF | `site.config.js`, `.env.local`, `public/assets/` |
 | **Colours** | One of six palettes (Sunset, Ocean, Forest, Berry, Citrus, Graphite) and an optional custom accent, with a live preview | `site.config.js` → `theme` |
@@ -58,18 +58,22 @@ npm run build && npm run preview
 
 ### Drafting your content with AI
 
-1. Drop your files into the wizard (or straight into `data-lake/`). The folder is gitignored, so your raw material never reaches the repository.
-2. Choose **Claude** or **GPT** and a model.
-   - **Claude:** the simplest way is to sign in once in a terminal with `ant auth login` (a browser sign-in; no key to copy). Or paste an API key from the Claude Console, which the wizard saves as `ANTHROPIC_API_KEY`.
-   - **GPT:** paste an OpenAI API key, saved as `OPENAI_API_KEY`.
-3. Click **Generate draft**. The model is told to use only facts from your files and to leave gaps empty rather than invent anything. It writes case studies, experience, projects, the Home and About copy, testimonials (only real ones it finds) and SEO descriptions, in a few minutes. This uses your API credits.
+The wizard uses the AI coding tool you already have, **Claude Code** or **Codex**, signed in with your own account. It never asks for an API key.
+
+1. Install one of them and sign in once, in a terminal:
+   - **Claude Code:** `npm install -g @anthropic-ai/claude-code`, then run `claude` and sign in.
+   - **Codex:** `npm install -g @openai/codex`, then `codex login`.
+
+   The wizard finds them on your `PATH` (and in the usual install folders). If yours lives elsewhere, start the dev server with `CLAUDE_BIN=/path/to/claude` or `CODEX_BIN=/path/to/codex`.
+2. Drop your files into the wizard (or straight into `data-lake/`). The folder is gitignored, so your raw material never reaches the repository. PDFs need selectable text; scanned PDFs are skipped, so add those pages as images.
+3. Click **Draft my pages**. The wizard turns your files into text and pipes them to the CLI with tools switched off (Claude Code: `claude -p --disallowedTools "*"`; Codex: `codex exec --sandbox read-only`), so it only reads and answers. The model is told to use only facts from your files and to leave gaps empty rather than invent anything. It writes case studies, experience, projects, the Home and About copy, testimonials (only real ones it finds) and SEO descriptions, in a few minutes, on your Claude Code or Codex plan.
 4. Review the draft, then **Apply**. The wizard backs up the current files to `setup/.backups/`, writes the new ones, optionally deletes the demo blog posts, and runs the content tests. If a test fails, nothing changes. **Undo** restores the backup.
 
 After applying, edit anything in `src/content/` by hand. The AI draft is a starting point, not the final word.
 
 ### Where keys go
 
-Every key the wizard asks for is written to `.env.local`, which is gitignored and never sent to the browser. `site.config.js` holds no secrets. When you deploy, copy the keys the live site needs (Resend, Supabase, IndexNow) into your host's environment variables; the AI keys are only for the wizard.
+Every key the wizard asks for (Resend, Supabase, IndexNow) is written to `.env.local`, which is gitignored and never sent to the browser. `site.config.js` holds no secrets. When you deploy, copy those keys into your host's environment variables.
 
 To stop the browser opening `/setup` on its own, finish the required items or run `SETUP_OPEN=false npm run dev`.
 
@@ -255,7 +259,7 @@ src/pages/               ← route components (CaseStudy.jsx renders every case 
 src/components/          ← layout, home, blog, case-study blocks, shadcn/ui
 src/lib/                 ← palettes, theme map, icons, blog loader, contact sender, Supabase client
 src/setup/               ← the /setup wizard UI (dev only)
-setup/                   ← wizard server: checklist, .env.local writer, AI drafting, config writer
+setup/                   ← wizard server: checklist, .env.local writer, drafting via Claude Code / Codex, config writer
 data-lake/               ← your source files for AI drafting (gitignored)
 plugins/                 ← Vite plugin that writes <head> from site.config.js; rehype table wrapper
 tools/                   ← routes, post validator, sitemap/RSS/llms.txt generator, OG images, IndexNow

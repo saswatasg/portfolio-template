@@ -138,3 +138,42 @@ describe('wizard input checks', () => {
     expect(checkSiteUrl('https://jordan.dev/blog').ok).toBe(false);
   });
 });
+
+describe('drafting through the local CLI', () => {
+  it('reads PDFs and notes from the data lake as text', async () => {
+    const { loadMaterials } = await import('../setup/ai.mjs');
+    const dir = await tmp();
+    await fs.mkdir(path.join(dir, 'data-lake'));
+    await fs.copyFile(path.join(process.cwd(), 'public', 'assets', 'resume.pdf'), path.join(dir, 'data-lake', 'resume.pdf'));
+    await fs.writeFile(path.join(dir, 'data-lake', 'notes.md'), 'Cut load time by 40%.');
+    await fs.writeFile(path.join(dir, 'data-lake', 'deck.key'), 'binary');
+    const m = await loadMaterials(dir);
+    expect(m.text).toContain('Product Manager');
+    expect(m.text).toContain('Cut load time by 40%.');
+    expect(m.skipped.join()).toContain('deck.key');
+  });
+
+  it.skipIf(process.platform === 'win32')('runs Claude Code read-only and parses its JSON reply, with no API key', async () => {
+    const { generateJson } = await import('../setup/ai.mjs');
+    const dir = await tmp();
+    const stub = path.join(dir, 'claude');
+    const log = path.join(dir, 'args.json');
+    await fs.writeFile(stub, `#!/usr/bin/env node
+let input = ''; process.stdin.on('data', (d) => { input += d; });
+process.stdin.on('end', () => {
+  require('fs').writeFileSync(${JSON.stringify(log)}, JSON.stringify({ args: process.argv.slice(2), input }));
+  process.stdout.write(JSON.stringify({ result: 'Sure:\\n\`\`\`json\\n{"identity":{"name":"Jo"}}\\n\`\`\`' }));
+});`, { mode: 0o755 });
+    process.env.CLAUDE_BIN = stub;
+    try {
+      const out = await generateJson({ provider: 'claude', model: 'sonnet', system: 'SYS', materials: { text: 'FACTS', images: [] }, task: 'TASK', root: dir });
+      expect(out).toEqual({ identity: { name: 'Jo' } });
+      const { args, input } = JSON.parse(await fs.readFile(log, 'utf-8'));
+      expect(args).toEqual(expect.arrayContaining(['-p', '--output-format', 'json', '--disallowedTools', '*', '--model', 'sonnet']));
+      expect(input).toContain('FACTS');
+      expect(input).toContain('TASK');
+    } finally {
+      delete process.env.CLAUDE_BIN;
+    }
+  });
+});

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { api, fileToBase64, formatBytes } from '../api';
-import { Card, Btn, Field, TextInput, TextArea, Select, SecretInput, Notice, Code, ExternalLink } from '../ui';
+import { Card, Btn, Field, TextInput, TextArea, Select, Notice, Code, ExternalLink } from '../ui';
 import { cn } from '@/lib/utils';
 
 const SECTIONS = [
@@ -112,32 +112,31 @@ function DataLake({ state, onState }) {
   );
 }
 
-// ── 2–3. Provider, key and generation ────────────────────────────────────────
+// ── 2. Draft with your AI coding CLI ─────────────────────────────────────────
 
 function Generator({ state, onState }) {
   const providerIds = Object.keys(state.providers);
-  const [provider, setProvider] = useState(() => sessionStorage.getItem('setup:provider') || providerIds[0]);
+  const preferred = sessionStorage.getItem('setup:provider');
+  const firstInstalled = providerIds.find((id) => state.providers[id].installed) || providerIds[0];
+  const [provider, setProvider] = useState(() => (preferred && state.providers[preferred] ? preferred : firstInstalled));
   const p = state.providers[provider];
-  const [model, setModel] = useState(p.defaultModel);
-  const [key, setKey] = useState('');
+  const [model, setModel] = useState('');
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const job = state.job;
   const running = job?.status === 'running';
   const usable = state.dataLake.filter((f) => f.supported).length;
-  const needsKey = provider === 'openai' && !p.hasKey;
 
   function choose(id) {
     setProvider(id);
-    setModel(state.providers[id].defaultModel);
-    setKey('');
+    setModel('');
     sessionStorage.setItem('setup:provider', id);
   }
 
-  async function saveKey() {
-    setBusy('key');
+  async function recheck() {
+    setBusy('detect');
     setError('');
-    try { onState(await api('env', { updates: { [p.envKey]: key } })); setKey(''); } catch (e) { setError(e.message); }
+    try { onState(await api('detect-cli', {})); } catch (e) { setError(e.message); }
     setBusy('');
   }
 
@@ -151,9 +150,9 @@ function Generator({ state, onState }) {
   return (
     <Card
       title="2. Let AI draft your pages"
-      description="The AI reads your files and fills in the case studies, experience, projects, Home and About copy, testimonials and SEO descriptions. It is told to use only facts from your files and to leave gaps empty rather than invent anything. You review the draft before anything is written."
+      description="The wizard hands your files to the AI coding tool you already use, Claude Code or Codex, signed in with your own account. No API key needed. It drafts the case studies, experience, projects, Home and About copy, testimonials and SEO descriptions, using only facts from your files. It only reads; you review the draft before anything is written."
     >
-      <div className="grid sm:grid-cols-2 gap-3 mb-4" role="radiogroup" aria-label="AI provider">
+      <div className="grid sm:grid-cols-2 gap-3 mb-4" role="radiogroup" aria-label="AI tool">
         {providerIds.map((id) => {
           const item = state.providers[id];
           const active = id === provider;
@@ -166,47 +165,51 @@ function Generator({ state, onState }) {
               onClick={() => choose(id)}
               className={cn('text-left rounded-xl border-2 p-4 transition-colors', active ? 'border-ink bg-blush shadow-[3px_3px_0_rgb(var(--c-ink))]' : 'border-ink/20 bg-white hover:border-ink/50')}
             >
-              <p className="font-black text-ink">{item.label}</p>
-              <p className="text-xs text-ink/60 mt-1">
-                {item.hasKey ? 'API key saved in .env.local' : id === 'anthropic' ? <>Uses <Code>ant auth login</Code> or an API key</> : 'Needs an API key'}
+              <p className="font-black text-ink">{item.label} <span className="font-medium text-ink/50 text-xs">by {item.vendor}</span></p>
+              <p className={cn('text-xs mt-1 font-bold', item.installed ? 'text-emerald-700' : 'text-amber-800')}>
+                {item.installed ? `Found: ${item.version}` : 'Not found on this computer'}
               </p>
             </button>
           );
         })}
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4">
-        <Field label="Model" hint={`Default: ${p.defaultModel}. Larger models write better copy; smaller ones are cheaper.`}>
-          <Select value={model} onChange={(e) => setModel(e.target.value)}>
-            {p.models.map((m) => <option key={m} value={m}>{m}</option>)}
-          </Select>
-        </Field>
-        <Field
-          label={p.envKey}
-          optional={provider === 'anthropic'}
-          hint={provider === 'anthropic'
-            ? <>Signed in with <Code>ant auth login</Code>? Leave this empty. Otherwise paste a key. It is saved to .env.local only.</>
-            : 'Saved to .env.local only. It never reaches the browser bundle or git.'}
-        >
-          <SecretInput saved={p.hasKey} value={key} onChange={(e) => setKey(e.target.value)} />
-        </Field>
-      </div>
-      <div className="flex flex-wrap items-center gap-3 mt-3">
-        <Btn variant="outline" onClick={saveKey} disabled={!key.trim()} busy={busy === 'key'}>Save key</Btn>
-        <span className="text-xs text-ink/60">
-          {provider === 'anthropic'
-            ? <>No key? Run <Code>ant auth login</Code> in a terminal (browser sign-in), or create one at <ExternalLink href={p.keyUrl}>the Claude Console</ExternalLink>.</>
-            : <>Create one at <ExternalLink href={p.keyUrl}>platform.openai.com</ExternalLink>.</>}
-        </span>
-      </div>
+      {p.installed ? (
+        <div className="grid md:grid-cols-2 gap-4">
+          {p.models.length > 1 ? (
+            <Field label="Model" optional hint={`Leave on default to use whatever your ${p.label} is set to.`}>
+              <Select value={model} onChange={(e) => setModel(e.target.value)}>
+                {p.models.map((m) => <option key={m || 'default'} value={m}>{m || `${p.label} default`}</option>)}
+              </Select>
+            </Field>
+          ) : (
+            <Field label="Model" optional hint={`Leave empty to use your ${p.label} default.`}>
+              <TextInput value={model} onChange={(e) => setModel(e.target.value)} placeholder={`${p.label} default`} />
+            </Field>
+          )}
+          <Notice tone="info" className="self-start">
+            Not signed in yet? {p.signIn.replace(/`([^`]+)`/, '“$1”')} The draft uses your {p.label} plan or account.
+          </Notice>
+        </div>
+      ) : (
+        <div className="rounded-xl bg-canvas border-2 border-ink/10 p-4 space-y-2 text-sm">
+          <p className="font-bold">Install {p.label}, then come back:</p>
+          <ol className="list-decimal list-inside space-y-1 text-ink/80">
+            <li>In a terminal: <Code>{p.install}</Code></li>
+            <li>{p.signIn.split('`').map((part, i) => (i % 2 ? <Code key={i}>{part}</Code> : part))}</li>
+            <li>Click <b>Check again</b>. More in the <ExternalLink href={p.docs}>{p.label} docs</ExternalLink>.</li>
+          </ol>
+          <Btn variant="outline" onClick={recheck} busy={busy === 'detect'}>Check again</Btn>
+        </div>
+      )}
 
       <div className="mt-6 pt-5 border-t-2 border-ink/10">
         <div className="flex flex-wrap items-center gap-3">
-          <Btn variant="accent" onClick={generate} busy={busy === 'generate' || running} disabled={!usable || needsKey || running}>
-            {running ? 'Generating…' : state.draft ? 'Generate again' : 'Generate draft'}
+          <Btn variant="accent" onClick={generate} busy={busy === 'generate' || running} disabled={!usable || !p.installed || running}>
+            {running ? 'Drafting…' : state.draft ? 'Draft again' : 'Draft my pages'}
           </Btn>
           <span className="text-xs text-ink/60">
-            {!usable ? 'Add at least one file first.' : needsKey ? `Save ${p.envKey} first.` : `${usable} file(s) will be sent to ${p.label}. Takes a few minutes and uses your API credits.`}
+            {!usable ? 'Add at least one file first.' : !p.installed ? `Install ${p.label} first.` : `${usable} file(s) go to ${p.label} (${p.vendor}). Takes a few minutes.`}
           </span>
         </div>
 
@@ -232,7 +235,7 @@ function Generator({ state, onState }) {
   );
 }
 
-// ── 4. Review and apply ──────────────────────────────────────────────────────
+// ── 3. Review and apply ──────────────────────────────────────────────────────
 
 function DraftReview({ state, onState }) {
   const d = state.draft;
@@ -266,7 +269,7 @@ function DraftReview({ state, onState }) {
   return (
     <Card
       title="3. Review the draft"
-      description={`Written by ${d.model} on ${new Date(d.createdAt).toLocaleString()}. Read it like an editor: anything wrong or missing, fix in your files and generate again, or apply and edit the files in src/content/ afterwards.`}
+      description={`Written by ${state.providers[d.provider]?.label || d.provider}${d.model ? ` (${d.model})` : ''} on ${new Date(d.createdAt).toLocaleString()}. Read it like an editor: anything wrong or missing, fix in your files and generate again, or apply and edit the files in src/content/ afterwards.`}
     >
       {d.skipped?.length > 0 && <Notice tone="warning" className="mb-4">Skipped: {d.skipped.join(', ')}</Notice>}
 

@@ -1,0 +1,54 @@
+---
+title: "Finding the adoption gap: compare inside vs. outside"
+description: "Healthy usage numbers can hide a feature nobody really uses. Compare what users do in your product with what they take out of it."
+slug: "finding-the-adoption-gap"
+date: 2026-09-02
+updated: 2026-11-02
+pillar: pm
+targetKeyword: "feature adoption analysis"
+secondaryKeywords:
+  - "product analytics"
+  - "adoption metrics"
+  - "B2B SaaS discovery"
+anchorProject: reporting-adoption-gap
+faq:
+  - q: "What is an adoption gap?"
+    a: "The difference between how often people use a feature in your product and how often they do the same job somewhere else, like a spreadsheet."
+  - q: "Which ratio should I track?"
+    a: "Pick a pair that describes the same job: exports vs. report views, copy-paste vs. integrations, or manual uploads vs. syncs."
+  - q: "How do I turn the ratio into a roadmap item?"
+    a: "Interview the heaviest out-of-product users. Their workarounds tell you exactly which views or workflows are missing."
+  - q: "Is weekly active usage enough?"
+    a: "No. Active usage counts visits, not jobs done. A user can open a feature every week and still do the real work elsewhere."
+---
+
+import AnswerBox from '@/components/blog/AnswerBox';
+import FAQ from '@/components/blog/FAQ';
+import Figure from '@/components/blog/Figure';
+
+<AnswerBox>
+An adoption gap is the ratio between a job done *outside* your product and the same job done *inside* it. To find one, pair two events that describe the same job (for example, data exports vs. in-app report views) and compare them per account. A ratio far above 1:1 means users are working around you.
+</AnswerBox>
+
+> This is a **demo post** that ships with the portfolio template. Replace it with your own writing, or delete it.
+
+The reporting module had steady weekly actives, so everyone assumed it worked. Then I counted exports.
+
+## The ratio that changed the roadmap
+
+For every in-app report view there were twelve CSV exports. The ratio grew with plan size: the customers paying the most were the most likely to leave the product to do their reporting.
+
+<Figure src="/blog-assets/adoption-ratio.svg" alt="Chart comparing exports and report views before and after the fix" caption="Exports outnumbered in-app views 12 to 1 before the fix." />
+
+## How to find yours
+
+1. List the jobs your feature is meant to do.
+2. For each job, find an event for doing it *inside* the product and one for doing it *outside*.
+3. Compare them per account, by plan tier, over 90 days.
+4. Interview the accounts with the highest ratio.
+
+Teresa Torres' [continuous discovery habits](https://www.producttalk.org/) are a good framework for step 4.
+
+The full write-up, including the executive case, is in the [adoption gap case study](/case-studies/reporting-adoption-gap). For a growth-side version of the same idea, read the [checkout abandonment playbook](/blog/checkout-abandonment-playbook).
+
+<FAQ items={frontmatter.faq} />

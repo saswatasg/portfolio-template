@@ -1,0 +1,65 @@
+---
+title: "Checkout abandonment: 71% to 52% without a rebuild"
+description: "A step-by-step playbook for diagnosing checkout abandonment: instrument each step, watch real sessions, then ship small, independent fixes."
+slug: "checkout-abandonment-playbook"
+date: 2026-10-14
+updated: 2026-11-20
+pillar: growth
+targetKeyword: "reduce checkout abandonment"
+secondaryKeywords:
+  - "checkout funnel analytics"
+  - "cart abandonment fixes"
+  - "ecommerce CRO"
+anchorProject: checkout-redesign
+faq:
+  - q: "What is a normal checkout abandonment rate?"
+    a: "Large studies put average cart abandonment around 70%. The useful number is your own rate per step, not the industry average."
+  - q: "Do I need to rebuild my checkout to reduce abandonment?"
+    a: "Usually not. In this case three targeted fixes inside the existing template cut abandonment from 71% to 52% in two sprints."
+  - q: "What should I measure first?"
+    a: "One event per checkout step: cart view, shipping, payment, review and purchase. Without step-level data you can't tell problems apart."
+---
+
+import AnswerBox from '@/components/blog/AnswerBox';
+import FAQ from '@/components/blog/FAQ';
+import Figure from '@/components/blog/Figure';
+
+<AnswerBox>
+To reduce checkout abandonment, measure each step before you change anything. Add one analytics event per checkout step, watch 50 real sessions, and group the drop-offs into separate problems. Then fix each one on its own. In this demo case study, three small fixes took abandonment from 71% to 52% with no rebuild.
+</AnswerBox>
+
+> This is a **demo post** that ships with the portfolio template. Replace it with your own writing, or delete it.
+
+The dashboard said 71% of people who started checkout never finished. That number was accurate and useless: it said nothing about *where* or *why*.
+
+## Step 1: Instrument every step
+
+Add a custom event for each step of the flow. Most analytics tools support this out of the box; see the [GA4 recommended e-commerce events](https://developers.google.com/analytics/devguides/collection/ga4/ecommerce) for a standard naming scheme.
+
+<Figure src="/blog-assets/checkout-funnel.svg" alt="Bar chart of checkout drop-off by step, with the three friction points labelled" caption="Step-level data turned one big number into three small problems." />
+
+## Step 2: Watch real sessions
+
+Numbers tell you where people leave. Session recordings tell you why. Two weeks of recordings surfaced three clusters:
+
+- **Surprise shipping costs** at the shipping step.
+- **A promo-code field** that rejected valid codes without explaining why.
+- **Payment errors** with a generic message and no visible retry.
+
+## Step 3: Ship independent fixes
+
+Each problem got its own fix, shipped and measured separately:
+
+| Fix | Change | Result |
+| --- | --- | --- |
+| Shipping | Show the full total on the cart page | Fewer exits at shipping |
+| Promo code | Inline, specific error messages | Fewer rage clicks |
+| Payment | Specific error copy plus a retry button | Fewer exits after errors |
+
+The full story, including what I'd do differently, is in the [checkout redesign case study](/case-studies/checkout-redesign). For a related diagnosis pattern, see [how to find an adoption gap](/blog/finding-the-adoption-gap).
+
+## What I'd do differently
+
+Start session recordings on day one. They cost almost nothing and would have saved weeks.
+
+<FAQ items={frontmatter.faq} />

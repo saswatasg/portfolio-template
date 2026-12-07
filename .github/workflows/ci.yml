@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks — secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Audit (high only)
+        run: npm audit --audit-level=high || true
+
+      - name: Tests
+        run: npm test
+
+      - name: Build + prerender + verify
+        run: npm run build
+
+      - name: IndexNow submission (Bing)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.INDEXNOW_KEY != ''
+        run: node tools/ping-indexnow.mjs
+        continue-on-error: true

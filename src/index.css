@@ -1,0 +1,79 @@
+@import './styles/blog.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 5% 97%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 38 80% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 15% 94%;
+    --secondary-foreground: 0 0% 30%;
+    --muted: 40 10% 92%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 38 80% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 5% 88%;
+    --input: 40 5% 88%;
+    --ring: 38 80% 50%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans antialiased;
+    background-color: #F5F2EC;
+    color: #0A0A0A;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    min-height: 100vh;
+  }
+
+  h1 {
+    @apply text-5xl md:text-6xl xl:text-7xl font-display font-black tracking-tighter leading-[1.05];
+  }
+  h2 {
+    @apply text-3xl md:text-4xl xl:text-5xl font-display font-bold tracking-tight leading-[1.15];
+  }
+  h3 {
+    @apply text-xl md:text-2xl font-display font-bold tracking-tight leading-[1.2];
+  }
+  p {
+    @apply text-[15px] md:text-base text-ink/75 leading-relaxed;
+  }
+}
+
+@layer utilities {
+  .skip-link {
+    @apply absolute p-3 bg-white text-ink rounded-md;
+    left: -9999px;
+    top: 1rem;
+    z-index: 9999;
+  }
+  .skip-link:focus {
+    @apply left-4 ring-2 ring-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

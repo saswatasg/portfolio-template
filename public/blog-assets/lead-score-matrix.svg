@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Inter, Arial, sans-serif">
+  <rect width="800" height="400" fill="#F5F2EC"/>
+  <text x="40" y="48" font-size="22" font-weight="800" fill="#0A0A0A">Fit × Intent: who gets called first</text>
+  <g stroke="#0A0A0A" stroke-width="3">
+    <rect x="160" y="80" width="280" height="140" fill="#EEF2FF"/>
+    <rect x="440" y="80" width="280" height="140" fill="#F59E0B"/>
+    <rect x="160" y="220" width="280" height="140" fill="#FFFFFF"/>
+    <rect x="440" y="220" width="280" height="140" fill="#FFF4ED"/>
+  </g>
+  <g font-size="16" font-weight="800" fill="#0A0A0A" text-anchor="middle">
+    <text x="300" y="148">Nurture</text><text x="300" y="172" font-size="13" font-weight="600">High fit, low intent</text>
+    <text x="580" y="148">Call within 24h</text><text x="580" y="172" font-size="13" font-weight="600">Score 70+</text>
+    <text x="300" y="288">Newsletter</text><text x="300" y="312" font-size="13" font-weight="600">Score under 40</text>
+    <text x="580" y="288">Qualify first</text><text x="580" y="312" font-size="13" font-weight="600">High intent, low fit</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#0A0A0A">
+    <text x="40" y="156">High fit</text><text x="40" y="296">Low fit</text>
+    <text x="250" y="388">Low intent</text><text x="530" y="388">High intent</text>
+  </g>
+</svg>

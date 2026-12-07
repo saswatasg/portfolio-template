@@ -1,0 +1,10 @@
+{
+	"compilerOptions": {
+		"baseUrl": ".",
+		"paths": {
+			"@site": ["./site.config.js"],
+			"@/*": ["./src/*"]
+		}
+	},
+	"include": ["src", "site.config.js"]
+}

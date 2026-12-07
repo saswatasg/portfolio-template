@@ -1,0 +1,51 @@
+---
+title: "Two-stage lead scoring your SDRs can explain"
+description: "Score fit and intent separately, decay intent over time and route by threshold. A lead scoring model simple enough to trust."
+slug: "two-stage-lead-scoring"
+date: 2026-11-18
+updated: 2026-11-18
+pillar: agents
+targetKeyword: "lead scoring model"
+secondaryKeywords:
+  - "B2B lead routing"
+  - "sales prioritisation"
+  - "intent signals"
+anchorProject: lead-scoring
+faq:
+  - q: "What is two-stage lead scoring?"
+    a: "Scoring fit (who the lead is) and intent (what they did) separately, then combining them, so you can see why a lead ranks high."
+  - q: "Why decay intent signals?"
+    a: "Interest fades. A pricing-page visit from two weeks ago says much less than one from yesterday, so intent points shrink over time."
+  - q: "Where do I set the threshold?"
+    a: "Start where your SDRs can contact every lead above it within 24 hours, then tune against closed-won data each month."
+---
+
+import AnswerBox from '@/components/blog/AnswerBox';
+import FAQ from '@/components/blog/FAQ';
+import Figure from '@/components/blog/Figure';
+
+<AnswerBox>
+A two-stage lead scoring model adds a fit score (firmographics, 0–50) to an intent score (behaviour, 0–50, decaying over 14 days). Leads at 70+ get a call within 24 hours, 40–69 go to nurture and the rest get the newsletter. Because each stage is simple, anyone on the team can explain a score.
+</AnswerBox>
+
+> This is a **demo post** that ships with the portfolio template. Replace it with your own writing, or delete it.
+
+Before the model, SDRs worked the inbox top to bottom. The best leads waited behind everyone else.
+
+## Fit and intent are different questions
+
+Fit asks *could this company buy?* Intent asks *are they trying to, right now?* Mixing them into one number hides which question failed.
+
+<Figure src="/blog-assets/lead-score-matrix.svg" alt="Two-by-two matrix of fit and intent with the routing for each quadrant" caption="Routing follows the quadrant, not a single blended number." />
+
+## Building it
+
+- **Fit (0–50):** eight firmographic signals such as company size, industry and role.
+- **Intent (0–50):** eight behavioural signals such as pricing-page visits and return visits, with points halving every 14 days.
+- **Routing:** 70+ to an SDR within 24 hours, 40–69 to nurture, under 40 to the newsletter.
+
+HubSpot's guide to [lead scoring](https://knowledge.hubspot.com/scoring/understand-the-lead-scoring-tool) covers the mechanics if your CRM supports it natively.
+
+The full case study, with results, is at [two-stage lead scoring](/case-studies/lead-scoring).
+
+<FAQ items={frontmatter.faq} />

@@ -27,7 +27,7 @@ const ListCard = ({ title, icon, tone, items }) => (
   <motion.div
     whileHover={{ y: -4, transition: { duration: 0.2 } }}
     className={`${BLOCK_BG[tone]} border-2 border-black rounded-2xl p-6 md:p-8`}
-    style={{ boxShadow: '6px 6px 0px 0px #0A0A0A' }}
+    style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-ink))' }}
   >
     <IconBadge>{icon}</IconBadge>
     <h3 className="font-display font-black text-base md:text-lg text-ink">{title}</h3>
@@ -58,7 +58,7 @@ function About() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           whileHover={{ y: -2, transition: { duration: 0.2 } }}
           className="bg-white border-2 border-black rounded-2xl p-8 md:p-12 lg:p-14"
-          style={{ boxShadow: '10px 10px 0px 0px #E85D3A' }}
+          style={{ boxShadow: '10px 10px 0px 0px rgb(var(--c-coral))' }}
         >
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-lemon text-ink text-xs font-bold border-2 border-black mb-3">
             {about.eyebrow}
@@ -92,7 +92,7 @@ function About() {
 
         {/* Story */}
         <motion.div {...reveal} className="mt-6">
-          <div className="bg-white border-2 border-black rounded-2xl p-8 md:p-12 lg:p-14" style={{ boxShadow: '10px 10px 0px 0px #0A0A0A' }}>
+          <div className="bg-white border-2 border-black rounded-2xl p-8 md:p-12 lg:p-14" style={{ boxShadow: '10px 10px 0px 0px rgb(var(--c-ink))' }}>
             <p className="text-base md:text-lg font-black text-ink font-display tracking-tight mb-6">{about.storyLead}</p>
 
             <div className="space-y-5">
@@ -134,7 +134,7 @@ function About() {
                   key={ed.school}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
                   className={`${BLOCK_BG[ed.theme] || BLOCK_BG.white} border-2 border-black rounded-2xl p-6 md:p-8`}
-                  style={{ boxShadow: '6px 6px 0px 0px #0A0A0A' }}
+                  style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-ink))' }}
                 >
                   <IconBadge><GraduationCap className="w-4 h-4 text-ink" /></IconBadge>
                   <h3 className="font-display font-black text-base md:text-lg text-ink">{ed.school}</h3>
@@ -168,7 +168,7 @@ function About() {
         {/* Skills */}
         {about.skills?.length > 0 && (
           <motion.div {...reveal} className="mt-6">
-            <div className="bg-white border-2 border-black rounded-2xl p-6 md:p-8" style={{ boxShadow: '6px 6px 0px 0px #625BF6' }}>
+            <div className="bg-white border-2 border-black rounded-2xl p-6 md:p-8" style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-pop-purple))' }}>
               <h2 className="text-xs font-bold text-ink/60 uppercase tracking-wider mb-3">Skills</h2>
               <div className="flex flex-wrap gap-2">
                 {about.skills.map((skill) => (

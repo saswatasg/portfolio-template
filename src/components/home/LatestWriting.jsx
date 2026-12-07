@@ -39,7 +39,7 @@ const LatestWriting = () => {
               <Link
                 to={`/blog/${post.slug}`}
                 onClick={() => trackEvent('home', 'latest_writing_post', post.slug)}
-                className="group block h-full border-2 border-black rounded-2xl bg-white p-5 flex flex-col gap-3 transition-all duration-150 hover:-translate-y-1 hover:shadow-[5px_5px_0_0_#0A0A0A]"
+                className="group block h-full border-2 border-black rounded-2xl bg-white p-5 flex flex-col gap-3 transition-all duration-150 hover:-translate-y-1 hover:shadow-[5px_5px_0_0_rgb(var(--c-ink))]"
               >
                 <div className="flex items-center gap-2">
                   <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded ${pillarMeta.accent} text-white`}>

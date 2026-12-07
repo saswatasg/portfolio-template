@@ -7,11 +7,11 @@
  */
 
 export const SHADOW_HEX = {
-  ink: '#0A0A0A',
-  coral: '#E85D3A',
-  lemon: '#F4EC4A',
-  purple: '#625BF6',
-  mint: '#3DDC91',
+  ink: 'rgb(var(--c-ink))',
+  coral: 'rgb(var(--c-coral))',
+  lemon: 'rgb(var(--c-pop-lemon))',
+  purple: 'rgb(var(--c-pop-purple))',
+  mint: 'rgb(var(--c-pop-mint))',
 };
 
 /** Card surfaces used by case studies, popups and hero slides. */
@@ -55,10 +55,10 @@ export const BLOCK_BG = {
 
 /** Rotating palette for grids of equal cards (skills, stats, project cards). */
 export const ROTATING_CARDS = [
-  { bg: 'bg-blush', shadow: '6px 6px 0px 0px #F4EC4A' },
-  { bg: 'bg-sky', shadow: '6px 6px 0px 0px #E85D3A' },
-  { bg: 'bg-mint', shadow: '6px 6px 0px 0px #625BF6' },
-  { bg: 'bg-lemon', shadow: '6px 6px 0px 0px #3DDC91' },
+  { bg: 'bg-blush', shadow: '6px 6px 0px 0px rgb(var(--c-pop-lemon))' },
+  { bg: 'bg-sky', shadow: '6px 6px 0px 0px rgb(var(--c-coral))' },
+  { bg: 'bg-mint', shadow: '6px 6px 0px 0px rgb(var(--c-pop-purple))' },
+  { bg: 'bg-lemon', shadow: '6px 6px 0px 0px rgb(var(--c-pop-mint))' },
 ];
 
 export const rotatingCard = (index) => ROTATING_CARDS[index % ROTATING_CARDS.length];
@@ -69,7 +69,7 @@ export const BADGE = {
   lemon: 'bg-lemon text-ink',
   sky: 'bg-sky text-ink',
   coral: 'bg-coral text-ink',
-  mint: 'bg-mint text-white',
+  mint: 'bg-mint text-ink',
   purple: 'bg-purple text-white',
   blush: 'bg-blush text-ink',
   white: 'bg-white text-ink/60',

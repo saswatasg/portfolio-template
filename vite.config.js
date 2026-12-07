@@ -7,6 +7,7 @@ import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import remarkGfm from 'remark-gfm';
 import rehypeWrapTables from './plugins/rehype-wrap-tables.mjs';
 import siteHeadPlugin from './plugins/vite-plugin-site-head.mjs';
+import setupPlugin from './setup/plugin.mjs';
 
 export default defineConfig({
   test: {
@@ -19,6 +20,8 @@ export default defineConfig({
     react(),
     // Fills index.html's <head> (title, meta, JSON-LD, favicon, analytics) from site.config.js.
     siteHeadPlugin(),
+    // Dev only: setup wizard API at /__setup/api, local /api/* functions, startup checklist.
+    setupPlugin(),
   ],
   server: {
     port: 3000,

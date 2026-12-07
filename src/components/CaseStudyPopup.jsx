@@ -80,7 +80,7 @@ const CaseStudyPopup = ({ slug, onClose }) => {
             <button
               onClick={() => { onClose(); setTimeout(() => navigate(`/case-studies/${cs.slug}`), 200); }}
               className="inline-flex items-center gap-1.5 text-xs font-bold group/link"
-              style={cs.isDark ? { color: 'white' } : { color: '#0A0A0A' }}
+              style={cs.isDark ? { color: 'white' } : { color: 'rgb(var(--c-ink))' }}
             >
               Read Full Case Study
               <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />

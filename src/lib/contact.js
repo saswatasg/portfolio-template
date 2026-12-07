@@ -1,5 +1,7 @@
 /**
  * Contact-form delivery. Configure with `contactForm` in site.config.js:
+ *   provider 'resend': posts to /api/contact, which emails you through Resend
+ *     (needs RESEND_API_KEY on the server; works in `npm run dev` too).
  *   provider 'formsubmit': posts to https://formsubmit.co/ajax/<email> (confirm the
  *     address once from the activation email FormSubmit sends you).
  *   provider 'demo': resolves without sending, so the form works while you set up.
@@ -50,10 +52,24 @@ async function sendViaFormSubmit({ name, email, phone, message }, utm) {
   if (!res.ok) throw new Error('Failed to send');
 }
 
+async function sendViaApi(fields, utm) {
+  const cleanUtm = Object.fromEntries(Object.entries(utm).filter(([, v]) => typeof v === 'string' && v));
+  const res = await fetch('/api/contact', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...fields, utm: cleanUtm }),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || 'Failed to send');
+  }
+}
+
 /** Resolves on success, throws on failure. */
 export async function sendContactMessage(fields, utm = {}) {
   await storeInSupabase(fields, utm);
   const provider = site.contactForm?.provider || 'demo';
+  if (provider === 'resend') return sendViaApi(fields, utm);
   if (provider === 'formsubmit') return sendViaFormSubmit(fields, utm);
   if (import.meta.env.DEV) console.info('[contact] demo provider: message not sent', fields);
   return new Promise((resolve) => setTimeout(resolve, 600));

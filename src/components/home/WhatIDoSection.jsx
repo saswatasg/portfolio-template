@@ -44,7 +44,7 @@ const WhatIDoSection = () => {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white border-2 border-black rounded-2xl p-8 md:p-12 lg:p-14"
-          style={{ boxShadow: '10px 10px 0px 0px #0A0A0A' }}
+          style={{ boxShadow: '10px 10px 0px 0px rgb(var(--c-ink))' }}
         >
           <div className="text-center mb-10">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-coral text-ink text-xs font-bold border-2 border-black mb-3">

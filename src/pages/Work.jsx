@@ -90,7 +90,7 @@ const Work = () => {
           variants={cardVariants}
           whileHover={{ y: -3, transition: { duration: 0.2 } }}
           className="bg-white border-2 border-black rounded-2xl p-8 md:p-12 lg:p-14 relative overflow-hidden"
-          style={{ boxShadow: '12px 12px 0px 0px #0A0A0A' }}
+          style={{ boxShadow: '12px 12px 0px 0px rgb(var(--c-ink))' }}
         >
           <div className="absolute -top-6 -right-6 w-16 h-16 bg-coral border-2 border-black rounded-xl rotate-12 hidden md:block" />
           <div className="absolute top-16 right-10 w-10 h-10 bg-lemon border-2 border-black rounded-lg -rotate-6 hidden md:block" />
@@ -172,7 +172,7 @@ const Work = () => {
                   aria-selected={isActive}
                   onClick={() => { trackEvent('work', 'tab', tab.id); setActiveTab(tab.id); }}
                   className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-black whitespace-nowrap transition-all flex-shrink-0 ${
-                    isActive ? 'bg-ink text-white shadow-[4px_4px_0px_0px_#E85D3A]' : 'bg-white text-ink/50 hover:text-ink hover:bg-canvas'
+                    isActive ? 'bg-ink text-white shadow-[4px_4px_0px_0px_rgb(var(--c-coral))]' : 'bg-white text-ink/50 hover:text-ink hover:bg-canvas'
                   }`}
                 >
                   <Icon className="w-4 h-4" />

@@ -8,7 +8,9 @@
   "scripts": {
     "predev": "node tools/generate-static-files.mjs",
     "dev": "vite --port 3000",
-    "build": "node tools/validate-posts.mjs && node tools/generate-static-files.mjs && vite build && node tools/generate-og-images.mjs && node scripts/prerender.mjs && node scripts/verify-prerender.mjs",
+    "setup": "node tools/generate-static-files.mjs && vite --port 3000 --open /setup",
+    "setup:check": "node setup/cli.mjs",
+    "build": "node setup/cli.mjs --warn && node tools/validate-posts.mjs && node tools/generate-static-files.mjs && vite build && node tools/generate-og-images.mjs && node scripts/prerender.mjs && node scripts/verify-prerender.mjs",
     "preview": "vite preview --port 3000",
     "dev:vercel": "vercel dev",
     "lint": "eslint . --quiet",
@@ -74,6 +76,7 @@
     "zod": "^4.5.4"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^20.8.3",
     "@types/react": "^18.2.15",
@@ -87,6 +90,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.1.0",
     "globals": "^15.14.0",
+    "openai": "^7.71.0",
     "postcss": "^8.4.31",
     "satori": "^0.29.0",
     "tailwindcss": "^3.3.3",

@@ -19,8 +19,15 @@ function buildScheduleUrl() {
   } catch (_) { return BASE_SCHEDULE_URL; }
 }
 
-function bookingOrigin() {
-  try { return new URL(BASE_SCHEDULE_URL).origin; } catch (_) { return ''; }
+// Google's short links (calendar.app.google) redirect to calendar.google.com,
+// so messages from the iframe come from the redirect target.
+const GOOGLE_ORIGINS = ['https://calendar.app.google', 'https://calendar.google.com'];
+
+function bookingOrigins() {
+  try {
+    const origin = new URL(BASE_SCHEDULE_URL).origin;
+    return GOOGLE_ORIGINS.includes(origin) ? GOOGLE_ORIGINS : [origin];
+  } catch (_) { return []; }
 }
 
 const loadingMessages = [
@@ -31,10 +38,10 @@ const loadingMessages = [
 ];
 
 const icons = {
-  calendar: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E85D3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-  coffee: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E85D3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>',
-  clock: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E85D3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-  sparkles: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  calendar: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:rgb(var(--c-coral))" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  coffee: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:rgb(var(--c-coral))" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>',
+  clock: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:rgb(var(--c-coral))" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  sparkles: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:rgb(var(--c-lemon))" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
 };
 
 export function openScheduleBooking() {
@@ -64,14 +71,14 @@ export function openScheduleBooking() {
     position: 'relative', width: '100%', maxWidth: '820px',
     height: '90vh', maxHeight: '720px',
     background: '#fff', borderRadius: '16px', overflow: 'hidden',
-    boxShadow: '0 25px 60px rgba(0,0,0,0.3)', border: '3px solid #0A0A0A',
+    boxShadow: '0 25px 60px rgba(0,0,0,0.3)', border: '3px solid rgb(var(--c-ink))',
   });
 
   const header = document.createElement('div');
   Object.assign(header.style, {
     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-    padding: '12px 16px', borderBottom: '2px solid #0A0A0A',
-    background: '#0A0A0A',
+    padding: '12px 16px', borderBottom: '2px solid rgb(var(--c-ink))',
+    background: 'rgb(var(--c-ink))',
   });
 
   const title = document.createElement('span');
@@ -100,14 +107,14 @@ export function openScheduleBooking() {
   Object.assign(loadingEl.style, {
     display: 'flex', flexDirection: 'column', alignItems: 'center',
     justifyContent: 'center', height: 'calc(100% - 53px)', gap: '16px',
-    padding: '0 24px', background: '#F5F2EC',
+    padding: '0 24px', background: 'rgb(var(--c-canvas))',
   });
 
   const iconWrapper = document.createElement('div');
   iconWrapper.id = 'loader-icon-wrapper';
   Object.assign(iconWrapper.style, {
     width: '64px', height: '64px', borderRadius: '16px',
-    border: '2px solid #E85D3A', background: 'rgba(232,93,58,0.1)',
+    border: '2px solid rgb(var(--c-coral))', background: 'rgb(var(--c-coral) / 0.1)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     position: 'relative',
   });
@@ -158,7 +165,7 @@ export function openScheduleBooking() {
   });
   const progressFill = document.createElement('div');
   Object.assign(progressFill.style, {
-    height: '100%', width: '0%', background: '#E85D3A',
+    height: '100%', width: '0%', background: 'rgb(var(--c-coral))',
     borderRadius: '2px', transition: 'width 0.5s ease',
   });
   progressBar.appendChild(progressFill);
@@ -237,7 +244,7 @@ export function openScheduleBooking() {
     try {
       const origin = e.origin || '';
       const data = typeof e.data === 'string' ? e.data : JSON.stringify(e.data);
-      if (origin === bookingOrigin() && /booked|appointment|confirmed/i.test(data)) {
+      if (bookingOrigins().includes(origin) && /booked|appointment|confirmed/i.test(data)) {
         trackEvent('calendar', 'booked');
         window.removeEventListener('message', onCalendarMessage);
       }
@@ -249,7 +256,7 @@ export function openScheduleBooking() {
   const loadTimeout = setTimeout(() => {
     if (iframe.style.display === 'none') {
       textEl.childNodes[0].textContent = 'Taking a bit longer than expected. Hang tight! ';
-      progressFill.style.background = '#F59E0B';
+      progressFill.style.background = 'rgb(var(--c-lemon))';
     }
   }, 12000);
 

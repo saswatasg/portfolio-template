@@ -65,8 +65,8 @@ const ContactForm = () => {
     } else {
       trackEvent('contact_form', 'success', undefined, 1);
       toast({
-        title: site.contactForm?.provider === 'formsubmit' ? 'Got it. I’ll reply within 24h.' : 'Demo mode: message not sent.',
-        description: site.contactForm?.provider === 'formsubmit' ? 'If it’s urgent, book a call above.' : 'Set contactForm.provider in site.config.js to start receiving messages.',
+        title: site.contactForm?.provider && site.contactForm.provider !== 'demo' ? 'Got it. I’ll reply within 24h.' : 'Demo mode: message not sent.',
+        description: site.contactForm?.provider && site.contactForm.provider !== 'demo' ? 'If it’s urgent, book a call above.' : 'Set contactForm.provider in site.config.js to start receiving messages.',
         duration: 5000,
       });
       setName(''); setEmail(''); setPhone(''); setMessage(''); setEmailError('');

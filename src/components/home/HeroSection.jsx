@@ -115,11 +115,11 @@ const HeroSection = () => {
             variants={childVariants}
             whileHover={{ scale: 1.005, transition: { duration: 0.2 } }}
             className="lg:col-span-2 bg-white border-2 border-black rounded-2xl p-8 md:p-12 lg:p-14 relative overflow-hidden lg:h-[480px]"
-            style={{ boxShadow: '10px 10px 0px 0px #E85D3A' }}
+            style={{ boxShadow: '10px 10px 0px 0px rgb(var(--c-coral))' }}
           >
             <div className="flex flex-col md:grid md:grid-cols-3 gap-6 md:gap-8 relative z-10">
               <div className="md:col-span-1 flex flex-col items-center md:items-start text-center md:text-left">
-                <div className="w-36 h-36 md:w-44 md:h-44 overflow-hidden rounded-2xl border-2 border-black rotate-[-1deg] mx-auto md:mx-0" style={{ boxShadow: '6px 6px 0px 0px #E85D3A' }}>
+                <div className="w-36 h-36 md:w-44 md:h-44 overflow-hidden rounded-2xl border-2 border-black rotate-[-1deg] mx-auto md:mx-0" style={{ boxShadow: '6px 6px 0px 0px rgb(var(--c-coral))' }}>
                   <img
                     src={hero.portrait}
                     alt={hero.portraitAlt || site.name}
@@ -207,7 +207,7 @@ const HeroSection = () => {
             variants={childVariants}
             whileHover={{ y: -4, transition: { duration: 0.2 } }}
             className={`${slides[slideIndex].cardBg} group border-2 border-black rounded-2xl p-8 md:p-10 flex flex-col relative overflow-hidden h-[480px] transition-colors duration-500`}
-            style={{ boxShadow: '10px 10px 0px 0px #0A0A0A' }}
+            style={{ boxShadow: '10px 10px 0px 0px rgb(var(--c-ink))' }}
           >
             <motion.div
               key={slideIndex + (slidePaused ? '-paused' : '')}

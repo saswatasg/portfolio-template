@@ -16,7 +16,7 @@ export default class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
-          <div className="bg-white border-2 border-black rounded-2xl p-8 md:p-10 text-center max-w-lg w-full" style={{ boxShadow: '8px 8px 0px 0px #0A0A0A' }}>
+          <div className="bg-white border-2 border-black rounded-2xl p-8 md:p-10 text-center max-w-lg w-full" style={{ boxShadow: '8px 8px 0px 0px rgb(var(--c-ink))' }}>
             <h1 className="font-display font-black text-xl text-ink">Something went wrong</h1>
             <p className="text-sm font-medium text-ink/60 mt-2">An unexpected error occurred. Try refreshing the page.</p>
             <div className="mt-6 flex gap-3 justify-center">

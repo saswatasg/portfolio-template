@@ -12,6 +12,7 @@ import { about, heroSlides } from '../src/content/profile.js';
 import { productWork, companies, openSourceProjects } from '../src/content/projects.js';
 import { pageSeo } from '../src/content/seo.js';
 import { CARD_THEMES, SHADOW_HEX, BLOCK_BG, TILE_TONES, BADGE } from '../src/lib/theme.js';
+import { PALETTES, SLOT_VARS, hexToRgb } from '../src/lib/palettes.js';
 
 const BLOCK_TYPES = ['text', 'callout', 'steps', 'list', 'tiles', 'kpis', 'highlight', 'retro'];
 const slugs = new Set(caseStudies.map((cs) => cs.slug));
@@ -28,7 +29,19 @@ describe('site.config.js', () => {
     for (const key of ['name', 'shortName', 'initial', 'role', 'description', 'email']) {
       expect(site[key], key).toBeTruthy();
     }
-    expect(['demo', 'formsubmit']).toContain(site.contactForm.provider);
+    expect(['demo', 'formsubmit', 'resend']).toContain(site.contactForm.provider);
+  });
+  it('uses a known palette and a valid accent', () => {
+    expect(PALETTES, 'theme.palette').toHaveProperty(site.theme?.palette || 'sunset');
+    if (site.theme?.accent) expect(hexToRgb(site.theme.accent), 'theme.accent').not.toBeNull();
+  });
+});
+
+describe('palettes', () => {
+  it('fill every colour slot with a valid hex', () => {
+    for (const [name, palette] of Object.entries(PALETTES)) {
+      for (const slot of Object.keys(SLOT_VARS)) expect(hexToRgb(palette.colors[slot]), `${name}.${slot}`).not.toBeNull();
+    }
   });
 });
 
@@ -42,7 +55,9 @@ describe('case studies', () => {
     for (const cs of caseStudies) {
       expect(CARD_THEMES, `${cs.slug} theme`).toHaveProperty(cs.theme);
       expect(SHADOW_HEX, `${cs.slug} shadow`).toHaveProperty(cs.shadow);
-      expect(cs.stats.length, `${cs.slug} stats`).toBe(4);
+      // Cards are designed for 4 stats; fewer is allowed when there are no more real numbers.
+      expect(cs.stats.length, `${cs.slug} stats`).toBeGreaterThanOrEqual(1);
+      expect(cs.stats.length, `${cs.slug} stats`).toBeLessThanOrEqual(4);
       for (const section of cs.page.sections) {
         for (const block of section.blocks) {
           expect(BLOCK_TYPES, `${cs.slug} / ${section.label}`).toContain(block.type);

@@ -92,7 +92,7 @@ const BlogIndex = () => {
                 <Link
                   to={`/blog/${post.slug}`}
                   onClick={() => trackEvent('blog', 'open_post', post.slug)}
-                  className="group block h-full border-2 border-black rounded-2xl bg-white p-6 flex flex-col gap-3 transition-all duration-150 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#0A0A0A]"
+                  className="group block h-full border-2 border-black rounded-2xl bg-white p-6 flex flex-col gap-3 transition-all duration-150 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_rgb(var(--c-ink))]"
                 >
                   <div className="flex items-center gap-2">
                     <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded ${pillarMeta.accent} text-white`}>

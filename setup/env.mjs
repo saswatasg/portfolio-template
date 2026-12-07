@@ -12,8 +12,6 @@ export const ENV_FILE = '.env.local';
  * browser: the wizard only learns whether they are set.
  */
 export const ENV_VARS = {
-  ANTHROPIC_API_KEY: { secret: true, group: 'ai', help: 'Optional if you ran `ant auth login`. Otherwise a Claude API key (console.anthropic.com), used to draft content from your files.' },
-  OPENAI_API_KEY: { secret: true, group: 'ai', help: 'OpenAI API key, if you prefer GPT (platform.openai.com).' },
   RESEND_API_KEY: { secret: true, group: 'email', help: 'Resend API key for contact-form emails (resend.com → API Keys).' },
   CONTACT_FROM_EMAIL: { secret: false, group: 'email', help: "Sender address on a domain you verified in Resend, e.g. 'Portfolio <hello@yourdomain.com>'." },
   CONTACT_TO_EMAIL: { secret: false, group: 'email', help: 'Where contact messages go. Defaults to contactForm.email in site.config.js.' },

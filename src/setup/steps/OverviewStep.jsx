@@ -17,7 +17,7 @@ export default function OverviewStep({ state, steps, goTo }) {
           <Stat value={items.filter((i) => i.done).length} label={`of ${items.length} done`} tone="text-ink" />
         </div>
         <ol className="text-sm text-ink/80 space-y-1 list-decimal list-inside mb-5">
-          <li><b>Your data</b>: drop in your resume, LinkedIn export and notes, and let Claude or GPT draft every page.</li>
+          <li><b>Your data</b>: drop in your resume, LinkedIn export and notes, and let Claude Code or Codex draft every page.</li>
           <li><b>Identity</b> and <b>Contact</b>: your name, domain, email, booking link, photo and resume.</li>
           <li><b>Colours</b>: pick a palette so your site does not look like every other copy of this template.</li>
           <li><b>Integrations</b>: analytics and newsletter, if you want them.</li>

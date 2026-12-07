@@ -26,3 +26,6 @@ data-lake/*
 !data-lake/README.md
 setup/.backups/
 setup/.cache/
+
+# Vite temp files while the dev server restarts
+vite.config.js.timestamp-*

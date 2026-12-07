@@ -17,6 +17,7 @@ import { buildChecklist, formatChecklist, gatherFacts } from './checks.mjs';
 import { readEnvFiles, effectiveEnv, writeEnvLocal, describeEnv, ENV_VARS } from './env.mjs';
 import { renderSiteConfig, mergeConfig } from './config-writer.mjs';
 import { PROVIDERS, DATA_LAKE_DIR, SUPPORTED_EXT } from './constants.mjs';
+import { detectClis } from './ai.mjs';
 import { PALETTES } from '../src/lib/palettes.js';
 
 const API = '/__setup/api/';
@@ -62,7 +63,7 @@ async function loadSiteFresh(root) {
 }
 
 // Vite restarts the dev server (and re-creates this plugin) whenever .env.local
-// changes, e.g. when the wizard saves an API key. Keep the generation job on
+// changes, e.g. when the wizard saves the Resend key. Keep the generation job on
 // globalThis so it survives that, and the finished draft on disk so it survives
 // a full `npm run dev` restart too.
 const store = (globalThis.__portfolioSetup ??= { job: null, draft: undefined, printed: false });
@@ -88,9 +89,14 @@ export default function setupPlugin() {
   }
 
   const load = async (id) => server.ssrLoadModule(id, { fixStacktrace: true });
-  // The AI SDKs load only when the wizard needs them, never during `vite build`.
+  // Drafting code loads only when the wizard needs it, never during `vite build`.
   const generator = () => import('./generate.mjs');
   const site = async () => (await load('/site.config.js')).default;
+
+  async function providerState(fresh = false) {
+    const found = await detectClis({ fresh });
+    return Object.fromEntries(Object.entries(PROVIDERS).map(([id, p]) => [id, { ...p, ...found[id] }]));
+  }
 
   async function state() {
     const [config, env, facts] = await Promise.all([site(), effectiveEnv(root), gatherFacts(root)]);
@@ -107,7 +113,7 @@ export default function setupPlugin() {
       checklist: buildChecklist(config, env, facts),
       facts,
       palettes: PALETTES,
-      providers: Object.fromEntries(Object.entries(PROVIDERS).map(([id, p]) => [id, { ...p, hasKey: Boolean(env[p.envKey]) }])),
+      providers: await providerState(),
       dataLake,
       job: store.job && { status: store.job.status, sections: store.job.sections, error: store.job.error, startedAt: store.job.startedAt },
       draft: await getDraft(),
@@ -180,15 +186,18 @@ export default function setupPlugin() {
       return state();
     },
 
-    'POST generate': async ({ provider = 'anthropic', model }) => {
+    'POST detect-cli': async () => { await providerState(true); return state(); },
+
+    'POST generate': async ({ provider = 'claude', model = '' }) => {
       if (store.job?.status === 'running') throw new Error('A generation is already running.');
       if (!PROVIDERS[provider]) throw new Error('Unknown provider.');
-      const env = await effectiveEnv(root);
+      const cli = (await providerState(true))[provider];
+      if (!cli.installed) throw new Error(`${cli.label} is not installed. Run \`${cli.install}\` in a terminal, then ${cli.signIn.toLowerCase()}`);
       const current = { status: 'running', sections: {}, error: null, startedAt: Date.now() };
       store.job = current;
       const { generateDraft } = await generator();
       generateDraft({
-        root, load, provider, model, apiKey: env[PROVIDERS[provider].envKey],
+        root, load, provider, model: String(model || '').trim(),
         onProgress: (section, status, message) => { current.sections[section] = { status, message }; },
       })
         .then(async (result) => { await setDraft(result); current.status = 'done'; })

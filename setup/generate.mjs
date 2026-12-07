@@ -1,5 +1,5 @@
 /**
- * Drafts src/content/* from the files in data-lake/ with Claude or GPT, then
+ * Drafts src/content/* from the files in data-lake/ with Claude Code or Codex, then
  * writes them back as readable JavaScript.
  *
  * Flow: generateDraft() → (owner reviews in /setup) → applyDraft().
@@ -289,15 +289,16 @@ function normalisePages(data, ctx) {
 }
 
 /** Run phase 1 and phase 2 and return a normalised draft. `onProgress(section, state)` reports status. */
-export async function generateDraft({ root, load, provider, apiKey, model, onProgress = () => {} }) {
-  const { parts, skipped } = await loadMaterials(root);
-  if (!parts.length) throw new Error('data-lake/ is empty. Upload your resume, LinkedIn export or notes first.');
+export async function generateDraft({ root, load, provider, model, onProgress = () => {} }) {
+  const materials = await loadMaterials(root);
+  const { skipped } = materials;
+  if (!materials.count) throw new Error(`Nothing usable in data-lake/. Upload your resume, LinkedIn export or notes first.${skipped.length ? ` Skipped: ${skipped.join('; ')}` : ''}`);
   const ctx = await loadContext(root, load);
 
   const ask = async (section, prior) => {
     onProgress(section, 'running');
     try {
-      const out = await generateJson({ provider, apiKey, model, system: SYSTEM, parts, task: buildTask(section, ctx, prior) });
+      const out = await generateJson({ provider, model, system: SYSTEM, materials, task: buildTask(section, ctx, prior), root });
       onProgress(section, 'done');
       return out;
     } catch (error) {

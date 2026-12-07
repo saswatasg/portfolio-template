@@ -1,6 +1,6 @@
 import { Card, Code, Notice, StatusDot, ExternalLink } from '../ui';
 
-// Keys the deployed site needs at runtime. The AI keys are only for this wizard.
+// Keys the deployed site needs at runtime.
 const DEPLOY_ENV = ['RESEND_API_KEY', 'CONTACT_FROM_EMAIL', 'CONTACT_TO_EMAIL', 'VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY', 'SUPABASE_URL', 'SUPABASE_ANON_KEY', 'INDEXNOW_KEY'];
 
 export default function FinishStep({ state, goTo }) {

@@ -18,7 +18,7 @@ import { moduleSource, toJs } from './serialize.mjs';
 
 const run = promisify(execFile);
 
-const SYSTEM = `You turn a person's own career material (resume, LinkedIn export, performance reviews, project notes, case-study drafts) into structured content for their personal portfolio website.
+export const SYSTEM = `You turn a person's own career material (resume, LinkedIn export, performance reviews, project notes, case-study drafts) into structured content for their personal portfolio website.
 
 Rules:
 - Use only facts found in the material. Never invent employers, job titles, dates, metrics, clients, awards, quotes, people or links.
@@ -28,7 +28,7 @@ Rules:
 - Keep the exact JSON shape of the example you are given: the same keys, nesting and value types. Fields with a fixed set of allowed values (theme, tone, shadow, badge, icon, layout, block type) must use only the values listed in the task.
 - Reply with one JSON object and nothing else.`;
 
-const SECTION_TITLES = {
+export const SECTION_TITLES = {
   identity: 'Name, role and links',
   caseStudies: 'Case studies',
   projects: 'Companies, shipped work and side projects',
@@ -55,7 +55,7 @@ async function readText(root, rel) {
 }
 
 /** Everything the prompts and the normaliser need, loaded fresh through Vite. */
-async function loadContext(root, load) {
+export async function loadContext(root, load) {
   const [site, theme, icons, caseStudiesMod, projects, profile, experience, testimonials, contact, blog, seo] = await Promise.all([
     load('/site.config.js'), load('/src/lib/theme.js'), load('/src/lib/icons.jsx'), load('/src/content/caseStudies.js'),
     load('/src/content/projects.js'), load('/src/content/profile.js'), load('/src/content/experience.js'),
@@ -99,7 +99,7 @@ async function loadContext(root, load) {
 const block = (title, body) => `## ${title}\n${body}`;
 const example = (value) => `\`\`\`json\n${JSON.stringify(value, null, 2)}\n\`\`\``;
 
-function buildTask(section, ctx, prior = {}) {
+export function buildTask(section, ctx, prior = {}) {
   const { enums, current, site, docs } = ctx;
   const allowed = (label, values) => `- ${label}: ${values.map((v) => `"${v}"`).join(', ')}`;
   const linkContext = prior.caseStudies
@@ -310,8 +310,7 @@ export async function generateDraft({ root, load, provider, model, onProgress = 
   const [identityOut, caseOut, projectsOut] = await Promise.all([ask('identity'), ask('caseStudies'), ask('projects')]);
   const caseStudies = normaliseCaseStudies(caseOut.caseStudies, ctx);
   const slugs = new Set(caseStudies.map((cs) => cs.slug));
-  const projects = normaliseProjects(projectsOut, slugs, ctx);
-  const prior = { caseStudies, projects, identity: identityOut.identity };
+  const prior = { caseStudies, projects: normaliseProjects(projectsOut, slugs, ctx), identity: identityOut.identity };
 
   const [profileOut, experienceOut, testimonialsOut, pagesOut] = await Promise.all([
     ask('profile', prior), ask('experience', prior), ask('testimonials', prior), ask('pages', prior),
@@ -322,13 +321,35 @@ export async function generateDraft({ root, load, provider, model, onProgress = 
     provider,
     model,
     skipped,
-    identity: identityOut.identity || {},
+    ...normaliseDraft({
+      identity: identityOut.identity,
+      caseStudies: caseOut.caseStudies,
+      projects: projectsOut,
+      profile: profileOut,
+      experience: experienceOut,
+      testimonials: testimonialsOut.testimonials,
+      pages: pagesOut,
+    }, ctx),
+  };
+}
+
+/**
+ * Make a raw draft (from the wizard's CLI calls, or written directly by an agent
+ * following AGENTS.md) safe for the templates: allowed values only, real
+ * cross-links only, case studies without a single real number dropped.
+ */
+export function normaliseDraft(raw, ctx) {
+  const caseStudies = normaliseCaseStudies(raw.caseStudies, ctx);
+  const slugs = new Set(caseStudies.map((cs) => cs.slug));
+  const testimonials = Array.isArray(raw.testimonials) ? raw.testimonials : raw.testimonials?.testimonials;
+  return {
+    identity: raw.identity || {},
     caseStudies,
-    projects,
-    profile: normaliseProfile(profileOut, slugs, ctx),
-    experience: normaliseExperience(experienceOut, slugs, ctx),
-    testimonials: (testimonialsOut.testimonials || []).filter((t) => t?.name && t?.text).map((t) => ({ name: t.name, title: t.title || '', relation: t.relation || '', text: t.text, link: t.link || '' })),
-    pages: normalisePages(pagesOut, ctx),
+    projects: normaliseProjects(raw.projects || {}, slugs, ctx),
+    profile: normaliseProfile(raw.profile || {}, slugs, ctx),
+    experience: normaliseExperience(raw.experience || {}, slugs, ctx),
+    testimonials: (testimonials || []).filter((t) => t?.name && t?.text).map((t) => ({ name: t.name, title: t.title || '', relation: t.relation || '', text: t.text, link: t.link || '' })),
+    pages: normalisePages(raw.pages || {}, ctx),
   };
 }
 

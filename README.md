@@ -1,6 +1,10 @@
 # Portfolio Template
 
-A bold, neo-brutalist portfolio site for product managers, growth people and anyone who wants to show **shipped work with the numbers**. It ships with a full set of demo content for a fictional PM, Avery Quinn. Run `npm run dev` and a **setup wizard** walks you through making it yours: upload your resume and notes and let Claude Code or Codex draft every page (no API key needed), add your contact and booking details, and pick a colour scheme.
+A bold, neo-brutalist portfolio site for product managers, growth people and anyone who wants to show **shipped work with the numbers**. It ships with a full set of demo content for a fictional PM, Avery Quinn.
+
+**The easy way:** paste one prompt into Claude Code (or Codex). It installs everything, reads your resume and notes, asks you a handful of questions, decides the rest, builds the site and puts it online. See [Build it with Claude](#build-it-with-claude-recommended) and the step-by-step [PDF guide](docs/Portfolio-Template-Guide.pdf).
+
+Prefer forms? Run `npm run dev` and a **setup wizard** in your browser does the same job.
 
 **Stack:** React 18 · Vite · Tailwind CSS · Framer Motion · MDX · shadcn/ui (Radix)
 
@@ -23,7 +27,26 @@ A bold, neo-brutalist portfolio site for product managers, growth people and any
   - A prerender verifier checks there is one H1 per page plus a canonical URL, title, description and OG tags.
   - Vitest content tests, ESLint, and a GitHub Actions workflow (with a Gitleaks secret scan) run on every push.
 
-## Quick start
+## Build it with Claude (recommended)
+
+You need **Claude Code** (or Codex), signed in, and about 30 minutes. Nothing else to install: the assistant installs Node, Git and the project's packages itself.
+
+1. **Put these in one folder** (for example `Desktop/portfolio-material`): your resume as `resume.pdf`, your LinkedIn profile as a PDF (profile → More → Save to PDF), a square photo named `photo.jpg`, notes on your 2 to 5 best projects with the numbers, and any recommendations people wrote about you.
+2. **Have these to hand** (all optional): your Google Calendar booking-page link, a [Resend](https://resend.com) API key, your domain name, a free [Vercel](https://vercel.com/signup) account.
+3. **Open Claude Code in any folder and paste:**
+
+   ```text
+   Build my portfolio website with the template at https://github.com/saswatasg/portfolio-template.
+   Clone it into a new folder called my-portfolio, read its AGENTS.md, and follow it from start to finish.
+   My material is in: <your folder>
+   ```
+
+4. **Answer its questions.** One round of choices (goal, colours, contact method, publish or not), one round of details with its guesses filled in. Everything else it decides and tells you at the end.
+5. **Sign in to Vercel** when it asks (one browser click), and add the DNS records it lists if you have a domain.
+
+[`AGENTS.md`](AGENTS.md) is the playbook the assistant follows; [`setup/agent.mjs`](setup/agent.mjs) holds the commands it uses to write your files safely (backups, checks, rollback, keys only in `.env.local`). The [PDF guide](docs/Portfolio-Template-Guide.pdf) explains every step and every question.
+
+## Quick start (by hand)
 
 Requires Node 22 (see `.nvmrc`).
 
@@ -258,8 +281,10 @@ content/blog/            ← MDX posts
 src/pages/               ← route components (CaseStudy.jsx renders every case study)
 src/components/          ← layout, home, blog, case-study blocks, shadcn/ui
 src/lib/                 ← palettes, theme map, icons, blog loader, contact sender, Supabase client
+AGENTS.md / CLAUDE.md    ← the playbook Claude Code and Codex follow to build a portfolio from your material
+docs/                    ← the PDF guide
 src/setup/               ← the /setup wizard UI (dev only)
-setup/                   ← wizard server: checklist, .env.local writer, drafting via Claude Code / Codex, config writer
+setup/                   ← wizard server and agent.mjs (the agent's commands): checklist, .env.local writer, drafting, config writer
 data-lake/               ← your source files for AI drafting (gitignored)
 plugins/                 ← Vite plugin that writes <head> from site.config.js; rehype table wrapper
 tools/                   ← routes, post validator, sitemap/RSS/llms.txt generator, OG images, IndexNow

@@ -32,13 +32,16 @@ export async function gatherFacts(root) {
   const profile = (await read(path.join(contentDir, 'profile.js'))) || '';
   const portraitIsDemo = /portrait:\s*['"]\/assets\/portrait\.svg['"]/.test(profile);
 
+  const roadmap = (await read(path.join(contentDir, 'roadmap.js'))) || '';
+  const roadmapIsDemo = roadmap.includes(DEMO_CONTENT_MARKER);
+
   const resume = await fs.readFile(path.join(root, 'public', 'assets', 'resume.pdf')).catch(() => null);
   const resumeIsDemo = Boolean(resume && resume.includes(DEMO_RESUME_MARKER));
 
   const dataLake = (await fs.readdir(path.join(root, 'data-lake')).catch(() => [])).filter((f) => !f.startsWith('.') && f !== 'README.md');
   const indexNowFile = await fs.readdir(path.join(root, 'public')).catch(() => []);
 
-  return { demoContentFiles, demoPosts, postCount: postFiles.length, portraitIsDemo, resumeIsDemo, dataLakeFiles: dataLake.length, publicFiles: indexNowFile };
+  return { demoContentFiles, demoPosts, postCount: postFiles.length, portraitIsDemo, roadmapIsDemo, resumeIsDemo, dataLakeFiles: dataLake.length, publicFiles: indexNowFile };
 }
 
 const isExample = (value) => /example\.(com|org)/i.test(String(value || ''));
@@ -70,6 +73,9 @@ export function buildChecklist(site, env, facts) {
       detail: facts.demoContentFiles.length ? `Still demo data: ${facts.demoContentFiles.join(', ')}. Upload your files and let AI draft them.` : '' },
     { id: 'blog', level: 'recommended', step: 'content', title: 'Blog posts',
       done: facts.demoPosts.length === 0, detail: facts.demoPosts.length ? `${facts.demoPosts.length} demo post(s) in content/blog/.` : '' },
+    { id: 'roadmap', level: 'recommended', step: 'content', title: 'Roadmap page',
+      done: !site.features?.roadmap || !facts.roadmapIsDemo,
+      detail: 'The /roadmap page still shows demo plans. Edit src/content/roadmap.js, or turn features.roadmap off.' },
     { id: 'booking', level: 'recommended', step: 'contact', title: 'Booking link for "Let\'s talk"',
       done: Boolean(site.bookingUrl), detail: 'Without it, "Let\'s talk" buttons go to the contact page.' },
     { id: 'portrait', level: 'recommended', step: 'contact', title: 'Your photo',

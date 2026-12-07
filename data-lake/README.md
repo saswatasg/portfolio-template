@@ -1,14 +1,18 @@
 # data-lake/
 
-Drop your own career material here (or upload it in the setup wizard at `/setup`):
+Your own career material goes here. Your AI assistant copies it in for you when you
+build the site with Claude Code or Codex (see AGENTS.md), or you can upload it in the
+setup wizard (`npm run setup`).
 
 - Resume or CV (PDF)
-- LinkedIn profile export (Profile → More → Save to PDF, or the CSV files from a data export)
-- Performance reviews, project write-ups, launch notes, case-study drafts (PDF, Markdown, text)
-- Recommendations you have permission to quote
+- LinkedIn profile (open your profile → More → Save to PDF)
+- A photo of you (square works best)
+- Notes on your best projects: the problem, what you did, the numbers before and after
+- Recommendations you have permission to quote, word for word
+- Performance reviews, launch notes, old portfolio pages
 
-The wizard sends these files to Claude or GPT (your choice, your API key) to draft the
-pages in `src/content/`. Everything in this folder except this README is gitignored, so
-it never reaches your repository.
+Your AI tool reads these to write your pages. It runs on your own Claude Code or Codex
+account; there is no separate API key. Everything here except this README is
+gitignored, so it never reaches your repository.
 
-Supported: PDF, Markdown, text, CSV, JSON, HTML, PNG/JPG/WebP. Word files: export to PDF first.
+Supported: PDF, Markdown, text, CSV, JSON, HTML, PNG/JPG/WebP/GIF. Word files: export to PDF first.

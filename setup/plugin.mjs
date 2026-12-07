@@ -19,6 +19,7 @@ import { renderSiteConfig, mergeConfig } from './config-writer.mjs';
 import { PROVIDERS, DATA_LAKE_DIR, SUPPORTED_EXT } from './constants.mjs';
 import { detectClis } from './ai.mjs';
 import { PALETTES } from '../src/lib/palettes.js';
+import { savePortrait, saveResume, saveIndexNowKey } from './files.mjs';
 
 const API = '/__setup/api/';
 const MAX_BODY = 40 * 1024 * 1024;
@@ -126,16 +127,6 @@ export default function setupPlugin() {
     await fs.writeFile(path.join(root, 'site.config.js'), renderSiteConfig(next));
   }
 
-  async function setPortrait(file, name) {
-    const profilePath = path.join(root, 'src', 'content', 'profile.js');
-    const profile = await fs.readFile(profilePath, 'utf-8');
-    const config = await site();
-    const next = profile
-      .replace(/portrait:\s*(['"])[^'"]*\1/, `portrait: '/assets/${file}'`)
-      .replace(/portraitAlt:\s*(['"])(?:\\.|(?!\1).)*\1/, `portraitAlt: 'Photo of ${String(name || config.name).replace(/'/g, "\\'")}'`);
-    await fs.writeFile(profilePath, next);
-  }
-
   const routes = {
     'GET state': async () => state(),
 
@@ -144,10 +135,7 @@ export default function setupPlugin() {
     'POST env': async ({ updates }) => {
       const clean = Object.fromEntries(Object.entries(updates || {}).filter(([k]) => k in ENV_VARS).map(([k, v]) => [k, String(v ?? '').trim()]));
       await writeEnvLocal(root, clean);
-      // IndexNow proves ownership with public/<key>.txt containing the key.
-      if (/^[A-Za-z0-9-]{8,128}$/.test(clean.INDEXNOW_KEY || '')) {
-        await fs.writeFile(path.join(root, 'public', `${clean.INDEXNOW_KEY}.txt`), clean.INDEXNOW_KEY);
-      }
+      await saveIndexNowKey(root, clean.INDEXNOW_KEY);
       return state();
     },
 
@@ -159,13 +147,9 @@ export default function setupPlugin() {
         await fs.mkdir(path.join(root, DATA_LAKE_DIR), { recursive: true });
         await fs.writeFile(path.join(root, DATA_LAKE_DIR, safeName(name)), buffer);
       } else if (target === 'portrait') {
-        if (!['.jpg', '.jpeg', '.png', '.webp', '.svg', '.avif'].includes(ext)) throw new Error('Use a JPG, PNG, WebP, AVIF or SVG image.');
-        const file = `me${ext === '.jpeg' ? '.jpg' : ext}`; // never overwrites the demo portrait.svg
-        await fs.writeFile(path.join(root, 'public', 'assets', file), buffer);
-        await setPortrait(file);
+        await savePortrait(root, buffer, ext, (await site()).name);
       } else if (target === 'resume') {
-        if (ext !== '.pdf') throw new Error('The resume must be a PDF.');
-        await fs.writeFile(path.join(root, 'public', 'assets', 'resume.pdf'), buffer);
+        await saveResume(root, buffer);
         await writeConfig({ resumeUrl: '/assets/resume.pdf' });
       } else {
         throw new Error('Unknown upload target.');

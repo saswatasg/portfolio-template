@@ -12,7 +12,7 @@ import { renderSiteConfig, mergeConfig } from '../setup/config-writer.mjs';
 import { toJs } from '../setup/serialize.mjs';
 import { buildChecklist } from '../setup/checks.mjs';
 import { readEnvFiles, writeEnvLocal, describeEnv } from '../setup/env.mjs';
-import { identityPatch, replaceExport } from '../setup/generate.mjs';
+import { identityPatch, replaceExport, normaliseDraft } from '../setup/generate.mjs';
 import { checkBookingUrl, checkSiteUrl } from '../src/setup/api.js';
 
 const tmp = () => fs.mkdtemp(path.join(os.tmpdir(), 'portfolio-setup-'));
@@ -112,6 +112,30 @@ describe('AI draft helpers', () => {
       social: { linkedin: 'https://www.linkedin.com/in/jordan', github: '', x: '' },
       contactForm: { email: 'hi@jordan.dev' },
     });
+  });
+
+  it('keeps only case studies with a real number and only links that resolve', () => {
+    const ctx = {
+      enums: { cardThemes: ['white'], shadows: ['ink'], blockBg: ['white'], tileTones: ['white'], badges: ['white'], icons: ['sparkles'], blockTypes: ['text'] },
+      postSlugs: [],
+      current: { profile: { hero: { portrait: '/assets/me.jpg', portraitAlt: 'Me' } }, pages: { seo: { about: 'About' }, contactPage: {}, blogPage: {}, authorBio: {} } },
+    };
+    const draft = normaliseDraft({
+      caseStudies: [
+        { title: 'Real', slug: 'real', stats: [{ value: '-27%', label: 'churn' }], page: { sections: [{ label: 'A', blocks: [{ type: 'text', text: 'x' }, { type: 'bogus' }] }] } },
+        { title: 'No numbers', stats: [], page: { sections: [] } },
+      ],
+      projects: { companies: [{ id: 'acme', name: 'Acme', badge: 'purple' }], productWork: [{ title: 'Thing', company: 'acme', caseStudy: 'missing' }] },
+      experience: { roles: [{ title: 'PM', caseStudies: ['real', 'missing'] }] },
+      testimonials: [{ name: 'Sam', text: 'Great.' }, { name: '', text: 'No name' }],
+    }, ctx);
+    expect(draft.caseStudies.map((c) => c.slug)).toEqual(['real']);
+    expect(draft.caseStudies[0].page.sections[0].blocks).toHaveLength(1);
+    expect(draft.projects.companies[0].badge).toBe('white');
+    expect(draft.projects.productWork[0].caseStudy).toBeUndefined();
+    expect(draft.experience.roles[0].caseStudies).toEqual(['real']);
+    expect(draft.profile.hero.portrait).toBe('/assets/me.jpg');
+    expect(draft.testimonials).toHaveLength(1);
   });
 
   it('replaces one export and leaves the rest of the file alone', () => {
